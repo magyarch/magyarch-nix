@@ -25,7 +25,7 @@ cp .zshenv ~
 cp .profile ~
 cp .xprofile.bak ~
 cp .Xresources ~
-cp -rf mango ~/.config
+#cp -rf mango ~/.config
 
 echo
 echo

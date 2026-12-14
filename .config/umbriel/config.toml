@@ -44,6 +44,7 @@ track_layout = "global"
 "Mod+W" = { action = "spawn firefox", repeat = false }
 "Mod+Shift+P" = { action = "spawn thunar", repeat = false }
 "Mod+M" = "scratchpad-toggle music"
+"Mod+Shift+Return" = "scratchpad-toggle terminal"
 
 "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
 "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
@@ -56,7 +57,7 @@ track_layout = "global"
 # Focus and movement
 "Mod+Left" = "window-focus-left"
 "Mod+Down" = "window-focus-down"
-"Mod+Up" = "window-focus-up"
+"Mod+Tab" = "window-focus-next"
 "Mod+Right" = "window-focus-right"
 
 "Mod+Shift+Left" = "column-move-left"
@@ -130,6 +131,65 @@ track_layout = "global"
 "Mod+F3" = "workspace-set-layout master"
 "Mod+F4" = "workspace-set-layout stacking"
 
+[animation]
+enabled = true
+duration_ms = 250
+curve = "easeout"
+
+[animation.windows_in]
+enabled = true
+curve = "spring:1,900"
+style = "popin"
+scale = 0.5
+
+[animation.windows_out]
+enabled = true
+curve = "spring:1,1400"
+style = "popin"
+scale = 0.8
+
+[animation.windows_move]
+enabled = true
+curve = "spring:1,800"
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:1,900"
+
+[animation.windows_opacity]
+enabled = true
+curve = "spring:1,900"
+
+[animation.workspaces]
+style = "slide"
+enabled = true
+curve = "spring:1,800"
+
+[animation.overview]
+enabled = true
+curve = "spring:1,800"
+workspace_curve = "spring:1,1000"
+
+[animation.scratchpad]
+enabled = true
+curve = "spring:1,800"
+dim = 0.0
+blur = false
+
+[animation.dialogs]
+enabled = true
+dim = 0.3
+
+[animation.border]
+enabled = true
+curve = "spring:1,900"
+
+[animation.dim_unfocused]
+enabled = true
+dim = 0.0
+
+[animation.layers]
+enabled = false
 # =======================Layout=======================================================
 [layout]
  mode = "master"
@@ -137,8 +197,9 @@ track_layout = "global"
 [layout.master]
 position = "left"
 default_width_fraction = 0.5
-new_on_top = true
+new_on_top = false
 new_becomes_master = false
+
 [layout.tabs]
 default_display = "normal"
 scroll_switches_tabs = true
@@ -205,6 +266,11 @@ match.app_id = "steam"
 confine_pointer = true
 default_workspace = 6
 
+[[window_rule]]
+match.is_scratchpad = true
+border_color_focused = "#E5C07BFF"
+border_color_unfocused = "#5C4A2AFF"
+
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
 blur = true
@@ -233,4 +299,12 @@ shortcut_keys = "1234567890"
 [[scratchpad]]
 name = "music"
 spawn_when_empty = "kitty -e rmpc"
+#layout.mode = "master"
+#layout.struts = { left = 200, right = 200, top = 100, bottom = 100 }
 
+
+[[scratchpad]]
+name = "terminal"
+spawn_when_empty = "alacritty"
+#layout.mode = "master"
+#layout.struts = { left = 200, right = 200, top = 100, bottom = 100 }

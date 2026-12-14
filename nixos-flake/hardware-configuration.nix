@@ -8,18 +8,18 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" ];
+  boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "usb_storage" "usbhid" "uas" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-amd" ];
+  boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/e1c8fb1a-ec2d-4330-b2a0-b306ca56d071";
+    { device = "/dev/disk/by-uuid/f24c9c76-86cc-43bd-bd91-85c93830f1db";
       fsType = "ext4";
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/057E-51D6";
+    { device = "/dev/disk/by-uuid/0CC3-64B0";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
