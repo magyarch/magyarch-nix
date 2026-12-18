@@ -20,6 +20,7 @@ environment = {
     # --- Audio, Video & Multimedia ---
     avidemux
     calibre
+    distrobox
     foliate
     ffmpeg-full
     ffmpegthumbnailer
@@ -53,15 +54,16 @@ environment = {
 
     # --- System Utilities & CLI Tools ---
     acpi
-    arandr
+ #   arandr
     bat
     bc
     binutils
     btop
     corectrl
     curl
-    curlftpfs
+  #  curlftpfs
     eza
+    gnome-disk-utility
     fastfetch
     fd
     fzf
@@ -70,7 +72,7 @@ environment = {
     lftp
     libnotify
     libmtp
-    jmtpfs
+  #  jmtpfs
     lm_sensors
     maim
     mate-polkit
@@ -102,25 +104,25 @@ environment = {
     # --- Themes & Look ---
  #   arc-theme
  #   ayu-theme-gtk
-    lxappearance
+#    lxappearance
     
     # --- X11, Window Managers & Desktop Components ---
-    imagemagick
-    picom
-    polybar
+#    imagemagick
+#    picom
+#    polybar
     rofi
    # slstatus
-    sxhkd
+#    sxhkd
     vifm
-    wmctrl
-    xclip
-    xdotool
-    xdpyinfo
+#    wmctrl
+#    xclip
+#    xdotool
+#    xdpyinfo
     xfce4-exo
-    xinit
-    xrandr
-    xwallpaper
-    xwininfo
+#    xinit
+#    xrandr
+#    xwallpaper
+#    xwininfo
     unstable.faugus-launcher
 
     # --- Development & Build Tools ---
@@ -134,30 +136,30 @@ environment = {
     # isoimagewriter
      usbutils
     # ghc
-     nwg-displays
+    # nwg-displays
     # nwg-drawer
-    # xwayland-satellite
-     autotiling
+     xwayland-satellite
+#     autotiling
     # xmonadctl
     # xmodmap
     # rlwrap
     # ratpoison.contrib
     # dzen2
     # eww
-     feh
+#     feh
     # jamesdsp
     # vaapiVdpau
     # i3blocks
      nwg-look
     # system-config-printer
     # onlyoffice-desktopeditors
-     scrot
+#     scrot
     # sublime3
     # stremio
     # awww
- #    vesktop
+     vesktop
  #    discord
-     qbittorrent
+#     qbittorrent
      wlr-randr
     # zig
     # gnumake

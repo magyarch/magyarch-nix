@@ -2,32 +2,31 @@
   description = "My custom NixOS with Home Manager";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     
+    luciole = {
+    url = "github:noctalia-dev/luciole";
+    inputs.nixpkgs.follows = "nixpkgs-unstable";
+  };
 #    xlibre-overlay = {
 #      url = "git+https://codeberg.org/takagemacoed/xlibre-overlay?ref=dev-for-26.05";
 #      inputs.nixpkgs.follows = "nixpkgs";
 #    };
-     mango = {
-      url = "github:mangowm/mango";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+#     mango = {
+#      url = "github:mangowm/mango";
+#      inputs.nixpkgs.follows = "nixpkgs";
+#    };
 
      blip = {
       url = "github:blip-net/nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
    };
-
-    scenefx = {
-      url = "github:wlrfx/scenefx";
-      flake = false;
-    };
 
      noctalia = {
       url = "github:noctalia-dev/noctalia-shell";
@@ -41,7 +40,7 @@
 #    flake-parts.url = "github:hercules-ci/flake-parts";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, noctalia, umbriel, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, noctalia, umbriel, luciole, ... }@inputs:
     let
       system = "x86_64-linux";
       
@@ -65,7 +64,7 @@
  #          inputs.xlibre-overlay.nixosModules.overlay-xlibre-xf86-input-libinput
  #          inputs.xlibre-overlay.nixosModules.overlay-xlibre-xf86-video-amdgpu
  #           mango.nixosModules.mango
-#            umbriel.nixosModules.default
+         luciole.nixosModules.default
           home-manager.nixosModules.home-manager
 
           {

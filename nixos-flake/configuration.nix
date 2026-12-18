@@ -35,6 +35,7 @@
 #     ./xmonad.nix
 #     ./niri.nix
      ./noctalia.nix
+#     ./luciole.nix
 #      ./oxwm.nix
        ./umbriel.nix
     inputs.blip.nixosModules.default
@@ -44,7 +45,7 @@
 #   custom.kernel.enable = false;
 
    boot = {
-      bootspec.enable = true;
+#      bootspec.enable = true;
 
       kernelPackages = pkgs.linuxPackages_zen;
 
@@ -54,8 +55,8 @@
 #        grub.enable = false;  
         systemd-boot.enable = true;
         efi.canTouchEfiVariables = true;
-        systemd-boot.memtest86.enable = true;
-        timeout = 1;
+#        efi.efiSysMountPoint = "/boot/efi";
+        timeout = 5;
       };
 
       kernelParams = [
@@ -82,7 +83,7 @@
       };
 
       consoleLogLevel = 0;
-      initrd.verbose = false;
+ #     initrd.verbose = false;
       tmp.cleanOnBoot = true;
  
 #  kernelPatches = [{
@@ -167,7 +168,7 @@ nixpkgs.config = {
   users.users.xeoncpu = {
     isNormalUser = true;
     description = "xeoncpu";
-   extraGroups = [ "users" "audio" "video" "networkmanager" "wheel" "input" "gamemode" ];
+   extraGroups = [ "users" "audio" "video" "networkmanager" "wheel" "input" "gamemode" "docker" ];
    # packages = with pkgs; [
     #  firefox
     #  thunderbird
@@ -192,6 +193,7 @@ nixpkgs.config = {
   programs = {
      dconf.enable = true;
      blip.enable = true;
+     luciole.enable = true;
        thunar = {
 	   enable = true;
 	   plugins = with pkgs; [ thunar-archive-plugin thunar-volman thunar-media-tags-plugin ];

@@ -8,19 +8,25 @@ files = ["noctalia.toml"]
 
 # ==============================================================================
 [general]
-autostart = ["noctalia"]
+autostart = ["noctalia", "pidof -q polkit-mate-authentication-agent-1 || /run/current-system/sw/libexec/polkit-mate-authentication-agent-1"]
 xwayland_native_resolution = true
 xwayland_primary_output = "DP-1"
 show_cheatsheet = true
-attach_modal_dialogs = false
+#attach_modal_dialogs = false
 
 # ==============================================================================
 [output.DP-1]
 mode = "2560x1440@144"
 position = [0, 0]
 scale = 1.25
-workspaces = "dynamic"
+#workspaces = "dynamic"
 min_workspaces = 9
+
+[output.DP-2]
+mode = "1920x1080@60"
+position = [-1080, -360]
+scale = 1.0
+transform = "90"
 
 # ==============================================================================
 [input.keyboard]
@@ -36,23 +42,19 @@ track_layout = "global"
 # ==============================================================================
 [keybinds]
 "Mod+Return" = { action = "spawn alacritty", repeat = false }
-"Mod+D" = { action = "spawn rofi -show drun", repeat = false }
+#"Mod+D" = { action = "spawn rofi -show drun", repeat = false }
+"Mod+D" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+R" = { action = "spawn alacritty -e vifm", repeat = false }
 "Mod+W" = { action = "spawn firefox", repeat = false }
+"Mod+Shift+Z" = { action = "spawn noctalia msg panel-toggle wallpaper" }
+"Mod+Z" = { action = "spawn mpv --shuffle --loop-playlist=inf /mnt/Zenék*" }
 "Mod+Shift+P" = { action = "spawn thunar", repeat = false }
 "Mod+M" = "scratchpad-toggle music"
 "Mod+Shift+Return" = "scratchpad-toggle terminal"
-
-"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
-"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
-"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
-"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
-"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
-"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
-"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"Mod+C" = { action = "spawn noctalia msg panel-toggle session" }
 
 # Focus and movement
 "Mod+Left" = "window-focus-left"
@@ -75,11 +77,6 @@ track_layout = "global"
 "Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
 "Mod+Shift+Ctrl+Up"    = "column-move-to-output-up"
 "Mod+Shift+Ctrl+Down"  = "column-move-to-output-down"
-"Mod+Shift+Ctrl+H"     = "column-move-to-output-left"
-"Mod+Shift+Ctrl+L"     = "column-move-to-output-right"
-"Mod+Shift+Ctrl+K"     = "column-move-to-output-up"
-"Mod+Shift+Ctrl+J"     = "column-move-to-output-down"
-
 
 # Window state and layout
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
@@ -87,7 +84,6 @@ track_layout = "global"
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
 "Mod+E" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
 
 "Mod+Comma" = "window-consume-left"
 "Mod+Period" = "window-consume-right"
@@ -99,24 +95,24 @@ track_layout = "global"
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+Shift+O" = "cheatsheet-toggle"
 
-"Mod+1" = "workspace-switch 1"
-"Mod+2" = "workspace-switch 2"
-"Mod+3" = "workspace-switch 3"
-"Mod+4" = "workspace-switch 4"
-"Mod+5" = "workspace-switch 5"
-"Mod+6" = "workspace-switch 6"
-"Mod+7" = "workspace-switch 7"
-"Mod+8" = "workspace-switch 8"
-"Mod+9" = "workspace-switch 9"
-"Mod+Shift+1" = "window-move-to-workspace 1"
-"Mod+Shift+2" = "window-move-to-workspace 2"
-"Mod+Shift+3" = "window-move-to-workspace 3"
-"Mod+Shift+4" = "window-move-to-workspace 4"
-"Mod+Shift+5" = "window-move-to-workspace 5"
-"Mod+Shift+6" = "window-move-to-workspace 6"
-"Mod+Shift+7" = "window-move-to-workspace 7"
-"Mod+Shift+8" = "window-move-to-workspace 8"
-"Mod+Shift+9" = "window-move-to-workspace 9"
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
 
 # ------------- Screenshots & Screen Recording --------------
 "Print"           = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
@@ -140,7 +136,7 @@ curve = "easeout"
 enabled = true
 curve = "spring:1,900"
 style = "popin"
-scale = 0.5
+scale = 0.8
 
 [animation.windows_out]
 enabled = true
@@ -208,10 +204,9 @@ middle_click_closes = true
 [appearance]
 prefer_no_csd = true
 border_width = 3
-outer_border_width = 0
-corner_radius = 12
-opaque_fullscreen = true
-drag_opacity = 1.0
+corner_radius = 8
+#opaque_fullscreen = true
+#drag_opacity = 1.0
 
 [appearance.shadow]
 enabled = true
@@ -245,6 +240,12 @@ default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
 
+[[window_rule]]
+match.app_id = "pavucontrol"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 800 }
+
+
 # Firefox
 [[window_rule]]
 match.app_id = "firefox"
@@ -253,7 +254,7 @@ default_workspace = 1
 # Signal
 [[window_rule]]
 match.app_id = "signal"
-default_workspace = 2
+default_output = "DP-2"
 
 
 # Thunar
@@ -292,7 +293,7 @@ zoom = 0.5
 scroll_factor_horizontal = 1.0
 scroll_factor_vertical = 1.0
 background_blur = true
-#workspace_wallpaper = true
+workspace_wallpaper = true
 shortcuts = true
 shortcut_keys = "1234567890"
 
@@ -306,5 +307,5 @@ spawn_when_empty = "kitty -e rmpc"
 [[scratchpad]]
 name = "terminal"
 spawn_when_empty = "alacritty"
-#layout.mode = "master"
-#layout.struts = { left = 200, right = 200, top = 100, bottom = 100 }
+layout.mode = "master"
+layout.struts = { left = 200, right = 200, top = 100, bottom = 100 }

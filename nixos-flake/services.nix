@@ -48,10 +48,10 @@
   };
 
 
-#   virtualisation.podman = {
-#  enable = true;
-#  dockerCompat = true;
-# };
+   virtualisation.podman = {
+  enable = true;
+  dockerCompat = true;
+ };
 
       
 }

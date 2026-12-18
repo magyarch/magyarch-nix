@@ -17,27 +17,8 @@
   home.packages = with pkgs; [
         unstable.protontricks
         unstable.vkbasalt
-        unstable.vlc
-        librewolf
-       (pkgs.st.overrideAttrs (_: {
-      src = ./local-packages/st;
-      patches = [ ];
-    }))
-    (pkgs.dmenu.overrideAttrs (_: {
-      src = ./local-packages/dmenu;
-      patches = [ ];
-    }))
-    (pkgs.slstatus.overrideAttrs (_: {
-       src = ./local-packages/slstatus;
-      patches = [ ];
-    }))
-    (pkgs.dwm.overrideAttrs (_: {
-       src = ./local-packages/dwm;
-      patches = [ ];
-    }))  
-
-
-  ];
+        unstable.vlc  
+   ];
   
 }
 
